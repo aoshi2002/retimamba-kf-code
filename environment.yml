@@ -1,0 +1,19 @@
+# Reference environment for the published source bundle, not a study lockfile.
+# The score aggregation example needs only Python >=3.9.
+# ADSR and CWS use PyTorch. GroupMamba also uses timm and einops.
+# GroupMamba forward passes require a compatible Linux/NVIDIA CUDA setup.
+# Build the selective-scan extension from kernels/selective_scan at this revision:
+# https://github.com/Amshaker/GroupMamba/tree/c1800ed262e995de3c645348e7e0202e8385f334
+# Use the same PyTorch and CUDA versions when compiling that extension.
+name: retimamba-kf-code
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - torch==2.2.2
+      - torchvision==0.17.2
+      - timm==0.9.16
+      - einops==0.7.0
